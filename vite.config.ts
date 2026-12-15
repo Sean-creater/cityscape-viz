@@ -5,10 +5,12 @@ import vue from '@vitejs/plugin-vue'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // GitHub Pages serves this project at
-  // https://sean-creater.github.io/cityscape-viz/ (a subpath, not the
-  // domain root), so built asset URLs need this prefix or they 404.
-  base: '/cityscape-viz/',
+  // Served at the domain root (cityscapeviz.com, a custom domain -- see
+  // public/CNAME), not a GitHub-Pages-default subpath, so base is '/'.
+  // If the custom domain is ever removed, this needs to go back to
+  // '/cityscape-viz/' (the project's default github.io subpath) or
+  // every asset URL will 404.
+  base: '/',
   plugins: [vue()],
   resolve: {
     alias: {
