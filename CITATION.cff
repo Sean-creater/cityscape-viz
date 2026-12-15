@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CityscapeVIZ: an interactive visualization platform for cross-cultural cityscape analysis"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Xinghan
+    email: xc568@cornell.edu
+  - family-names: Zeng
+    given-names: Xingchen
+  - family-names: Li
+    given-names: Ling
+  - family-names: Liu
+    given-names: Yuxuan
+  - family-names: Liu
+    given-names: Yuanbang
+  - family-names: Wang
+    given-names: Lan
+  - family-names: Shi
+    given-names: Xing
+  - family-names: Zeng
+    given-names: Wei
+  - family-names: Li
+    given-names: Xiangning
+  - family-names: Ye
+    given-names: Yu
+license: MIT
+repository-code: "https://github.com/Sean-creater/cityscape-viz"
+url: "https://cityscapeviz.com"
