@@ -48,24 +48,24 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
   async function init_all_feats() {
     now_loading_progress.value = 0
     // 请求tsne降维的数据
-    const req_tsne_res = (await axios.get('/api-data/tsneVec.json')) as { data: number[][] }
+    const req_tsne_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/tsneVec.json')) as { data: number[][] }
     tsne_pos.value = req_tsne_res.data
     now_loading_progress.value += 1
 
     // 请求streetScale的数据
-    const street_scales_req_res = (await axios.get('/api-data/streetScale.json')) as {
+    const street_scales_req_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/streetScale.json')) as {
       data: number[]
     }
     street_scales.value = street_scales_req_res.data
     now_loading_progress.value += 1
 
     // 请求greenery的数据
-    const req_greenery_res = (await axios.get('/api-data/greenery.json')) as { data: number[] }
+    const req_greenery_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/greenery.json')) as { data: number[] }
     greenery.value = req_greenery_res.data
     now_loading_progress.value += 1
 
     // 请求color的数据
-    const req_building_color_res = (await axios.get('/api-data/building_color.json')) as {
+    const req_building_color_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/building_color.json')) as {
       data: { data: number[][]; tags: string[] }
     }
     building_colors.value = req_building_color_res.data.data
@@ -73,7 +73,7 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
     now_loading_progress.value += 1
 
     // 请求urban sign的数据
-    const req_urban_sign_res = (await axios.get('/api-data/urban_sign.json')) as {
+    const req_urban_sign_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/urban_sign.json')) as {
       data: { data: number[][]; tags: string[] }
     }
     urban_sign.value = req_urban_sign_res.data.data
@@ -81,7 +81,7 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
     now_loading_progress.value += 1
 
     // 请求facade_material的数据
-    const req_facade_material_res = (await axios.get('/api-data/facade_material.json')) as {
+    const req_facade_material_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/facade_material.json')) as {
       data: { data: number[][]; tags: string[] }
     }
     facade_material.value = req_facade_material_res.data.data
@@ -90,14 +90,14 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
 
     // 请求architectural_style的数据
     const req_architectural_style_res = (await axios.get(
-      '/api-data/architectural_style.json'
+      import.meta.env.BASE_URL + 'api-data/architectural_style.json'
     )) as { data: { data: number[][]; tags: string[] } }
     architectural_style.value = req_architectural_style_res.data.data
     architectural_style_attrs.value = req_architectural_style_res.data.tags
     now_loading_progress.value += 1
 
     // 请求城市的数据
-    const req_in_cities_res = (await axios.get('/api-data/data_cities.json')) as {
+    const req_in_cities_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/data_cities.json')) as {
       data: {
         idx2city: number[]
         idx2culture_group: number[]
@@ -135,7 +135,7 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
     now_loading_progress.value += 1
 
     // 请求混淆矩阵的数据
-    const req_conf_matrix_res = (await axios.get('/api-data/normalized_conf_matrix.json')) as {
+    const req_conf_matrix_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/normalized_conf_matrix.json')) as {
       data: { city: number[][]; cul_group: number[][] }
     }
     normalized_cities_conf_matrix.value = req_conf_matrix_res.data.city
@@ -143,7 +143,7 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
     now_loading_progress.value += 1
 
     // 请求城市位置的数据
-    const req_cities_pos_res = (await axios.get('/api-data/cities_pos.json')) as {
+    const req_cities_pos_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/cities_pos.json')) as {
       data: { lon: string; lat: string }[]
     }
     const tmp_cities_pos = [] as { lat: number; lon: number }[]
@@ -154,14 +154,14 @@ export const useCityPicFeatStore = defineStore('cityPicFeat', () => {
     now_loading_progress.value += 1
 
     // 请求城市tsne位置的数据
-    const req_cities_tsne_pos_res = (await axios.get('/api-data/cities_tsne_pos.json')) as {
+    const req_cities_tsne_pos_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/cities_tsne_pos.json')) as {
       data: number[][]
     }
     cities_tsne_pos.value = req_cities_tsne_pos_res.data
     now_loading_progress.value += 1
 
     // 请求配色数据
-    const req_colors_res = (await axios.get('/api-data/colors.json')) as {
+    const req_colors_res = (await axios.get(import.meta.env.BASE_URL + 'api-data/colors.json')) as {
       data: { cities_colors: HslaColor[]; cul_groups_colors: HslaColor[] }
     }
     cities_colors.value = req_colors_res.data.cities_colors
